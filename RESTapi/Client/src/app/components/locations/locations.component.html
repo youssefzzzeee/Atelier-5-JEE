@@ -1,0 +1,143 @@
+<div class="main-container">
+  <div class="header-section">
+    <i class="bi bi-geo-alt-fill"></i>
+    <h2>Location Management</h2>
+  </div>
+
+  <div class="metrics-row">
+    <div class="col-md-4">
+      <div class="metric-box">
+        <i class="bi bi-building"></i>
+        <p class="metric-value">{{ locations.length }}</p>
+        <p class="metric-text">Total Locations</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="metric-box success-box">
+        <i class="bi bi-check-circle"></i>
+        <p class="metric-value">{{ locations.length }}</p>
+        <p class="metric-text">Active Locations</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="metric-box info-box">
+        <i class="bi bi-geo-alt"></i>
+        <p class="metric-value">{{ locations.length }}</p>
+        <p class="metric-text">Cities</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-card">
+    <div class="card-top">
+      <h5>
+        <i class="bi bi-plus-circle-fill"></i>
+        {{ editMode ? 'Update Location' : 'Create Location' }}
+      </h5>
+    </div>
+    <div class="card-content">
+      <form [formGroup]="locationForm" (ngSubmit)="submitForm()">
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label for="locationName" class="input-label">
+              <i class="bi bi-tag-fill"></i> Location Name
+            </label>
+            <input type="text" class="form-input" id="locationName" formControlName="locationName" 
+                   placeholder="Location name" required>
+            <div class="error-text" *ngIf="locationForm.get('locationName')?.invalid && locationForm.get('locationName')?.touched">
+              <i class="bi bi-exclamation-circle"></i> Location name is required
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label for="city" class="input-label">
+              <i class="bi bi-geo-alt-fill"></i> City
+            </label>
+            <input type="text" class="form-input" id="city" formControlName="city" 
+                   placeholder="City name" required>
+            <div class="error-text" *ngIf="locationForm.get('city')?.invalid && locationForm.get('city')?.touched">
+              <i class="bi bi-exclamation-circle"></i> City is required
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label for="address" class="input-label">
+              <i class="bi bi-geo"></i> Address
+            </label>
+            <input type="text" class="form-input" id="address" formControlName="address" 
+                   placeholder="Full address" required>
+            <div class="error-text" *ngIf="locationForm.get('address')?.invalid && locationForm.get('address')?.touched">
+              <i class="bi bi-exclamation-circle"></i> Address is required
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" (click)="clearForm()" *ngIf="editMode">
+            <i class="bi bi-x-circle"></i> Cancel
+          </button>
+          <button type="submit" class="btn-primary" [disabled]="locationForm.invalid">
+            <i class="bi" [class.bi-check-circle]="!editMode" [class.bi-pencil-square]="editMode"></i>
+            {{ editMode ? 'Update' : 'Create' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="list-card">
+    <div class="card-top">
+      <h5>
+        <i class="bi bi-list-ul"></i> Location List
+        <span class="count-badge">{{ locations.length }}</span>
+      </h5>
+    </div>
+    <div class="card-content">
+      <div class="table-wrapper" *ngIf="locations.length > 0">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th><i class="bi bi-hash"></i> ID</th>
+              <th><i class="bi bi-tag"></i> Name</th>
+              <th><i class="bi bi-geo-alt"></i> City</th>
+              <th><i class="bi bi-geo"></i> Address</th>
+              <th><i class="bi bi-gear"></i> Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let location of locations">
+              <td><strong>{{ location.locationId }}</strong></td>
+              <td>
+                <div class="location-display">
+                  <div class="location-icon">
+                    <i class="bi bi-fuel-pump"></i>
+                  </div>
+                  <strong>{{ location.locationName }}</strong>
+                </div>
+              </td>
+              <td>
+                <span class="city-badge">
+                  <i class="bi bi-geo-alt-fill"></i> {{ location.city }}
+                </span>
+              </td>
+              <td>{{ location.address }}</td>
+              <td>
+                <div class="action-buttons">
+                  <button class="btn-action btn-edit" (click)="editLocation(location)" title="Edit">
+                    <i class="bi bi-pencil-square"></i> Edit
+                  </button>
+                  <button class="btn-action btn-delete" (click)="deleteLocation(location.locationId!)" title="Delete">
+                    <i class="bi bi-trash"></i> Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="empty-message" *ngIf="locations.length === 0">
+        <i class="bi bi-inbox"></i>
+        <h5>No locations found</h5>
+        <p class="text-muted">Start by adding a new location</p>
+      </div>
+    </div>
+  </div>
+</div>
+
